@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="bg-gray-50 min-h-screen">
+  <header class="p-4 bg-white shadow fixed top-0 left-0 right-0">
+    <h1 class="text-xl font-semibold text-gray-800 text-center">Dashboard</h1>
+  </header>
+
+  <main class="pt-20 px-4">
+    <div id="totals" class="grid grid-cols-3 gap-3 mb-4"></div>
+
+    <section class="bg-white p-4 rounded-xl shadow">
+      <h2 class="font-semibold mb-3">Ringkasan Mingguan</h2>
+      <div class="h-40 bg-gradient-to-r from-blue-200 to-indigo-200 rounded-lg flex items-center justify-center text-gray-600">Chart Placeholder</div>
+    </section>
+  </main>
+
+  <script src="../assets/js/utils.js"></script>
+  <script>
+    // compute totals and render into #totals
+    (function(){
+      const riwayat = JSON.parse(localStorage.getItem('riwayat_keuangan')) || [];
+      let pemasukan = 0, pengeluaran = 0;
+      riwayat.forEach(r => {
+        if(r.jenis === 'pemasukan') pemasukan += Number(r.jumlah || 0);
+        else pengeluaran += Number(r.jumlah || 0);
+      });
+      const saldo = pemasukan - pengeluaran;
+      const totalsEl = document.getElementById('totals');
+      totalsEl.innerHTML = `\n+        <div class="bg-white p-3 rounded-xl shadow text-center">\n+          <div class="text-sm text-gray-500">Pemasukan</div>\n+          <div class="text-lg font-semibold text-green-600">${formatRupiah(pemasukan)}</div>\n+        </div>\n+        <div class="bg-white p-3 rounded-xl shadow text-center">\n+          <div class="text-sm text-gray-500">Pengeluaran</div>\n+          <div class="text-lg font-semibold text-red-600">${formatRupiah(pengeluaran)}</div>\n+        </div>\n+        <div class="bg-white p-3 rounded-xl shadow text-center">\n+          <div class="text-sm text-gray-500">Saldo</div>\n+          <div class="text-lg font-semibold">${formatRupiah(saldo)}</div>\n+        </div>\n+      `;
+    })();
+  </script>
+</body>
+</html>

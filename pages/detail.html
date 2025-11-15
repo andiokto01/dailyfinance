@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detail Transaksi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="bg-gray-50 min-h-screen">
+  <header class="p-4 bg-white shadow fixed top-0 left-0 right-0">
+    <h1 class="text-xl font-semibold text-gray-800 text-center">Detail Transaksi</h1>
+  </header>
+
+  <main class="pt-20 px-4">
+    <div id="detailCard" class="bg-white p-4 rounded-xl shadow"></div>
+  </main>
+
+  <script src="../assets/js/utils.js"></script>
+  <script>
+    (function(){
+      const q = new URLSearchParams(location.search);
+      const id = Number(q.get('id'));
+      const riwayat = JSON.parse(localStorage.getItem('riwayat_keuangan')) || [];
+      const item = riwayat[id];
+      const el = document.getElementById('detailCard');
+      if(!item){
+        el.innerHTML = '<p class="text-gray-600">Data tidak ditemukan.</p>';
+        return;
+      }
+      el.innerHTML = `
+        <div class="space-y-2">
+          <div class="text-sm text-gray-500">Jenis</div>
+          <div class="font-semibold">${item.jenis}</div>
+
+          <div class="text-sm text-gray-500">Kategori</div>
+          <div>${item.kategori}</div>
+
+          <div class="text-sm text-gray-500">Jumlah</div>
+          <div class="text-lg font-semibold">${formatRupiah(item.jumlah)}</div>
+
+          <div class="text-sm text-gray-500">Catatan</div>
+          <div>${item.catatan || '-'}</div>
+
+          <div class="text-sm text-gray-500">Tanggal</div>
+          <div>${formatDate(item.tanggal)}</div>
+
+          <div class="pt-3 flex gap-2">
+            <button id="btnDelete" class="flex-1 p-2 bg-red-600 text-white rounded-lg">Hapus</button>
+            <a href="history.html" class="flex-1 p-2 bg-gray-200 rounded-lg text-center">Kembali</a>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('btnDelete').addEventListener('click', function(){
+        if(!confirm('Hapus transaksi ini?')) return;
+        riwayat.splice(id,1);
+        localStorage.setItem('riwayat_keuangan', JSON.stringify(riwayat));
+        alert('Dihapus');
+        location.href = 'history.html';
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Riwayat Transaksi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="bg-gray-50 min-h-screen">
+  <header class="p-4 bg-white shadow fixed top-0 left-0 right-0">
+    <h1 class="text-xl font-semibold text-gray-800 text-center">Riwayat Transaksi</h1>
+  </header>
+
+  <main class="pt-20 px-4">
+    <div class="mb-4">
+      <div class="flex gap-2">
+        <input id="search" type="search" placeholder="Cari (kategori, catatan)" class="flex-1 p-2 border rounded-lg">
+        <select id="filterRange" class="p-2 border rounded-lg">
+          <option value="all">Semua</option>
+          <option value="today">Hari Ini</option>
+          <option value="week">Minggu Ini</option>
+          <option value="month">Bulan Ini</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="summary" class="mb-4 grid grid-cols-3 gap-3"></div>
+
+    <ul id="listRiwayat" class="space-y-3"></ul>
+  </main>
+
+  <script src="../assets/js/utils.js"></script>
+  <script src="../assets/js/history.js"></script>
+</body>
+</html>
